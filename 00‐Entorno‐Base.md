@@ -1,0 +1,73 @@
+# 00 - Entorno Base
+
+## 01. Arquitectura y Requisitos
+
+El proyecto consiste en implementar una infraestructura de servicios de red utilizando una máquina virtual con CentOS Stream.
+
+**Integrantes:**
+- Nelio Espinoza
+- Frank Santander
+
+**Información del servidor:**
+- Sistema operativo: CentOS Stream
+- Nombre del equipo: `espinoza-y-santander`
+- Dirección IP observada: `192.168.3.25`
+- Servicios del proyecto: DNS (BIND), HTTPD (Apache) y SSH/SCP.
+
+## 02. Despliegue y Configuración
+
+### Identificación del servidor
+
+Los siguientes comandos permiten comprobar la configuración del sistema:
+
+```bash
+hostnamectl
+ip addr
+cat /etc/os-release
+```
+
+### Comprobación de conectividad
+
+```bash
+ping -c 10 8.8.8.8
+```
+
+### Respaldos de configuración
+
+Antes de modificar los archivos de configuración de cada servicio, se deben crear copias de seguridad.
+
+Ejemplo:
+
+```bash
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+```
+
+**Evidencias pendientes:** incorporar capturas reales de la identificación del servidor, conectividad y respaldos.
+
+## 03. Aseguramiento: Seguridad SELinux/Firewall
+
+Para verificar el estado de los mecanismos de seguridad se utilizan los siguientes comandos:
+
+```bash
+getenforce
+sudo systemctl status firewalld
+sudo firewall-cmd --list-all
+```
+
+SELinux y firewalld deben permanecer habilitados y configurados para permitir únicamente los servicios y puertos necesarios.
+
+**Evidencias pendientes:** capturas reales de SELinux y las reglas del firewall.
+
+## 04. Pruebas de Aceptación y Troubleshooting
+
+Se deben verificar los siguientes aspectos:
+
+- El servidor tiene un nombre de equipo personalizado.
+- La máquina virtual dispone de una dirección IP.
+- Existe conectividad con una dirección externa.
+- Se han realizado respaldos de los archivos de configuración.
+- SELinux y firewalld están activos.
+
+Si existe un problema de conectividad, se revisará la configuración de red de la máquina virtual, la dirección IP y la puerta de enlace.
+
+**Estado:** pendiente de completar y validar con las evidencias del servidor.
