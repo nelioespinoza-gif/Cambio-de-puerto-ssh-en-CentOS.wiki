@@ -53,7 +53,7 @@ sudo sshd -t
 - Captura del respaldo de `sshd_config`.
 - Captura de la configuración del puerto personalizado.
 - Captura del servicio SSH activo.
-- Captura de la conexión desde MobaXterm.
+
 
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
 
