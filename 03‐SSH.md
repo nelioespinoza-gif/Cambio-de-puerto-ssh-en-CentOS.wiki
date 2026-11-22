@@ -108,27 +108,14 @@ scp -P PUERTO archivo_prueba.txt USUARIO@DOMINIO:~/
 ```bash
 scp -P PUERTO USUARIO@DOMINIO:~/archivo_prueba.txt .
 ```
+### Evidencia de conexión remota mediante SSH
 
-Las pruebas deben ejecutarse desde el cliente y documentarse mediante capturas.
+Se realizó una conexión remota al servidor CentOS Stream mediante MobaXterm, utilizando el usuario `gespinoza` y la dirección IP `192.168.3.25`.
 
-### Resultados esperados
+La captura muestra una sesión SSH establecida correctamente y la ejecución del comando `whoami`, cuyo resultado confirma el usuario conectado.
 
-- El servicio SSH se encuentra activo.
-- El acceso remoto funciona mediante un puerto personalizado.
-- El cliente se conecta utilizando el dominio DNS.
-- La transferencia SCP funciona en ambas direcciones.
-- SELinux y firewalld permanecen habilitados.
-- Existe un respaldo del archivo de configuración.
+### Evidencia 1. Conexión SSH mediante MobaXterm
 
-### Solución de problemas
+La siguiente captura muestra el acceso remoto al servidor `espinoza-y-santander`.
+<img width="892" height="562" alt="Imagen de ChatGPT 22 nov 2026, 14_32_00" src="https://github.com/user-attachments/assets/33c063a0-c696-4434-a142-9b4d4a3a8b4b" />
 
-Si falla la conexión SSH, se deben revisar:
-
-- El estado del servicio `sshd`.
-- La dirección IP y la resolución DNS.
-- El puerto configurado.
-- Las reglas del firewall.
-- Las políticas de SELinux.
-- La conectividad entre el cliente y el servidor.
-
-**Estado:** pendiente de completar con las capturas y resultados reales del servidor.
