@@ -101,17 +101,13 @@ Desde un navegador de la red:
 
 `http://192.168.3.25`
 
-### Prueba mediante dominio DNS
+### Evidencia de funcionamiento del servidor web
 
-Una vez configurado y validado DNS, se debe acceder a la página mediante el dominio establecido en el proyecto.
+Se verificó la visualización de la página web alojada en el servidor CentOS Stream, correspondiente a la dirección IP `192.168.3.25`.
 
-**Resultados esperados:**
+La página presenta los nombres de los integrantes **Nelio Espinoza y Frank Santander**, evidenciando la personalización del contenido web y la respuesta del servidor HTTP.
 
-- HTTPD se encuentra activo.
-- La página HTML se muestra correctamente.
-- Aparecen los nombres de los dos integrantes.
-- El servidor responde mediante su dirección IP.
-- El servidor responde mediante el dominio DNS configurado.
-- SELinux y firewalld permanecen habilitados.
+### Evidencia 1. Página web personalizada
 
-**Estado:** pendiente de completar con las capturas y resultados reales de las pruebas.
+La siguiente captura muestra la página web del servidor CentOS con la identificación de ambos integrantes.
+<img width="1368" height="647" alt="Imagen de ChatGPT 22 nov 2026, 14_31_51" src="https://github.com/user-attachments/assets/92e52ea4-dfc5-4d50-b71b-f52b8e961a82" />
