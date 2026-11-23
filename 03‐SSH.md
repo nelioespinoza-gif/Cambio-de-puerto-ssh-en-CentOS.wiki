@@ -122,9 +122,11 @@ La comprobación del estado general de SELinux mediante `getenforce` todavía re
 Desde el equipo cliente:
 
 ```bash
-ssh -p 2210 espix@www.espinoza.local
+ssh -p 2210 espix@espinoza.local
 
-El comando anterior permite comprobar la conexión SSH utilizando el puerto personalizado `2210`, el usuario `espix` y el dominio `www.espinoza.local`.
+Se comprobó exitosamente la conexión SSH desde Windows al servidor CentOS Stream mediante el dominio `espinoza.local`, utilizando el usuario `espix` y el puerto personalizado `2210`.
+
+La captura evidencia el inicio de sesión remoto y su cierre mediante el comando `exit`.
 
 La conexión mediante el dominio todavía debe verificarse desde el equipo cliente.
 
@@ -133,18 +135,20 @@ La conexión mediante el dominio todavía debe verificarse desde el equipo clien
 **Envío de un archivo desde el cliente al servidor:**
 
 ```bash
-scp -P 2210 archivo_prueba.txt espix@www.espinoza.local:~/
+scp -P 2210 archivo_subido.txt espix@espinoza.local:/tmp/
 
 **Descarga de un archivo desde el servidor al cliente:**
 
 ```bash
-scp -P 2210 espix@www.espinoza.local:~/archivo_prueba.txt .
+scp -P 2210 espix@espinoza.local:/tmp/archivo_subido.txt .\archivo_descargado.txt
 
 ### Evidencia de conexión remota mediante SSH
 
-Se configuró una sesión de conexión remota mediante MobaXterm para acceder al servidor CentOS Stream, utilizando la dirección IP `192.168.3.28`, el usuario `espix` y el puerto personalizado `2210`.
+Se verificó exitosamente la conexión remota desde Windows al servidor CentOS Stream mediante el comando `ssh -p 2210 espix@espinoza.local`.
 
-La configuración de la sesión permite identificar los parámetros de conexión SSH. La conexión efectiva mediante el dominio `www.espinoza.local` todavía requiere una prueba adicional.
+También se realizaron transferencias de archivos mediante SCP en ambas direcciones. El archivo `archivo_subido.txt` se envió al directorio `/tmp/` del servidor y posteriormente se descargó como `archivo_descargado.txt`.
+
+Ambas transferencias finalizaron al `100 %`. Finalmente, se comprobó el contenido del archivo descargado mediante el comando `type archivo_descargado.txt`, obteniendo el texto `Prueba subida SCP - Nelio y Frank`.
 
 ### Evidencia 1. Conexión SSH mediante MobaXterm
 
