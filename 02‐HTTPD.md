@@ -79,6 +79,16 @@ sudo firewall-cmd --list-all
 
 Para que Apache pueda servir correctamente los archivos web, estos deben tener permisos y contextos SELinux adecuados.
 
+### Evidencia de configuración del firewall
+
+Se revisaron las reglas del firewall mediante el comando `firewall-cmd --list-all`.
+
+La configuración observada muestra que el servicio `http` está permitido en la zona activa `public`, junto con el servicio `dns` y el puerto `2210/tcp` correspondiente a SSH.
+
+Esta configuración permite el acceso al servidor web a través del puerto HTTP 80/TCP.
+
+La verificación del estado de SELinux mediante `getenforce` todavía requiere una captura de evidencia.
+
 ## 04. Pruebas de Aceptación y Troubleshooting
 
 ### Verificación del servicio HTTPD
@@ -97,12 +107,11 @@ curl http://localhost
 
 Desde un navegador de la red:
 
-`http://192.168.3.25`
+http://192.168.3.28
 
 ### Evidencia de funcionamiento del servidor web
 
-Se verificó la visualización de la página web alojada en el servidor CentOS Stream, correspondiente a la dirección IP `192.168.3.25`.
-
+Se verificó la visualización de la página web alojada en el servidor CentOS Stream, correspondiente a la dirección IP http://192.168.3.28.
 La página presenta los nombres de los integrantes **Nelio Espinoza y Frank Santander**, evidenciando la personalización del contenido web y la respuesta del servidor HTTP.
 
 ### Evidencia 1. Página web personalizada
