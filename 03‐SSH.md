@@ -76,6 +76,8 @@ También se verificó la configuración del puerto personalizado `2210` y el fun
 
 ### Evidencia 2. Servicio SSH activo
 
+<img width="857" height="341" alt="image" src="https://github.com/user-attachments/assets/2df308d7-08b3-4685-8500-efdd8f2e4a44" />
+
 
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
 
@@ -103,7 +105,15 @@ El firewall debe permitir las conexiones TCP al puerto SSH personalizado.
 
 **Importante:** El puerto se debe confirmar antes de modificar las reglas de SELinux o firewalld, evitando interrumpir el acceso remoto.
 
-**Evidencias pendientes:** capturas del puerto SSH permitido en SELinux y de las reglas del firewall.
+### Evidencia de configuración de SELinux y firewall
+
+Se verificaron los puertos SSH autorizados en SELinux mediante `semanage port -l | grep ssh_port_t`. El resultado mostró los puertos `2210` y `22` asociados al tipo `ssh_port_t`.
+
+También se comprobaron las reglas del firewall mediante `firewall-cmd --list-all`, confirmando que el puerto `2210/tcp` está permitido en la zona activa `public`.
+
+Estas comprobaciones evidencian que el puerto SSH personalizado está autorizado tanto en la política de puertos de SELinux como en el firewall.
+
+La comprobación del estado general de SELinux mediante `getenforce` todavía requiere evidencia.
 
 ## 04. Pruebas de Aceptación y Troubleshooting
 
@@ -112,32 +122,31 @@ El firewall debe permitir las conexiones TCP al puerto SSH personalizado.
 Desde el equipo cliente:
 
 ```bash
-ssh -p PUERTO USUARIO@DOMINIO
-```
+ssh -p 2210 espix@www.espinoza.local
 
-Sustituir `PUERTO`, `USUARIO` y `DOMINIO` por los valores reales del proyecto.
+El comando anterior permite comprobar la conexión SSH utilizando el puerto personalizado `2210`, el usuario `espix` y el dominio `www.espinoza.local`.
+
+La conexión mediante el dominio todavía debe verificarse desde el equipo cliente.
 
 ### Transferencia de archivos mediante SCP
 
 **Envío de un archivo desde el cliente al servidor:**
 
 ```bash
-scp -P PUERTO archivo_prueba.txt USUARIO@DOMINIO:~/
-```
+scp -P 2210 archivo_prueba.txt espix@www.espinoza.local:~/
 
 **Descarga de un archivo desde el servidor al cliente:**
 
 ```bash
-scp -P PUERTO USUARIO@DOMINIO:~/archivo_prueba.txt .
-```
+scp -P 2210 espix@www.espinoza.local:~/archivo_prueba.txt .
+
 ### Evidencia de conexión remota mediante SSH
 
-Se realizó una conexión remota al servidor CentOS Stream mediante MobaXterm, utilizando el usuario `gespinoza` y la dirección IP `192.168.3.25`.
+Se configuró una sesión de conexión remota mediante MobaXterm para acceder al servidor CentOS Stream, utilizando la dirección IP `192.168.3.28`, el usuario `espix` y el puerto personalizado `2210`.
 
-La captura muestra una sesión SSH establecida correctamente y la ejecución del comando `whoami`, cuyo resultado confirma el usuario conectado.
+La configuración de la sesión permite identificar los parámetros de conexión SSH. La conexión efectiva mediante el dominio `www.espinoza.local` todavía requiere una prueba adicional.
 
 ### Evidencia 1. Conexión SSH mediante MobaXterm
 
-La siguiente captura muestra el acceso remoto al servidor `espinoza-y-santander`.
-<img width="892" height="562" alt="Imagen de ChatGPT 22 nov 2026, 14_32_00" src="https://github.com/user-attachments/assets/33c063a0-c696-4434-a142-9b4d4a3a8b4b" />
+<img width="1141" height="528" alt="image" src="https://github.com/user-attachments/assets/731bd7cc-25ee-4b22-8cdc-6d237de52b8e" />
 
