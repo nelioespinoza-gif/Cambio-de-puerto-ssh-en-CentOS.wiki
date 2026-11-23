@@ -7,10 +7,7 @@ El objetivo es configurar el acceso remoto seguro al servidor CentOS Stream medi
 **Información del servidor:**
 
 - Sistema operativo: CentOS Stream
-- Nombre del equipo: `espinoza-y-santander`
-- Dirección IP observada: `192.168.3.25`
 - Servicio: OpenSSH Server
-- Puerto SSH: pendiente de confirmar
 - Cliente de conexión: MobaXterm
 
 **Requisitos:**
@@ -33,8 +30,7 @@ sudo systemctl status sshd
 Antes de modificar SSH, realizar una copia de seguridad:
 
 ```bash
-sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
-```
+sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.$(date +%F_%H%M).bak
 
 ### Configuración del puerto personalizado
 
@@ -42,7 +38,25 @@ El archivo principal de configuración es:
 
 `/etc/ssh/sshd_config`
 
-Se debe configurar el puerto personalizado asignado para el proyecto y verificar la sintaxis antes de reiniciar el servicio.
+Se configuró el servicio OpenSSH para utilizar el puerto personalizado `2210/TCP`, modificando el archivo `/etc/ssh/sshd_config`.
+
+La configuración aplicada es:
+
+```bash
+Port 2210
+```
+
+Después de modificar el archivo, se verificó la sintaxis mediante:
+
+```bash
+sudo sshd -t
+```
+
+Posteriormente, se reinició el servicio SSH para aplicar la configuración:
+
+```bash
+sudo systemctl restart sshd
+```
 
 ```bash
 sudo sshd -t
@@ -50,9 +64,17 @@ sudo sshd -t
 
 **Evidencias pendientes:**
 
-- Captura del respaldo de `sshd_config`.
-- Captura de la configuración del puerto personalizado.
-- Captura del servicio SSH activo.
+### Evidencias de configuración de SSH
+
+Se comprobó la existencia de una copia de seguridad del archivo `sshd_config`, identificada como `sshd_config.2026-11-22_1949.bak`.
+
+También se verificó la configuración del puerto personalizado `2210` y el funcionamiento del servicio SSH mediante `systemctl status sshd`, cuyo resultado mostró el servicio activo y escuchando en el puerto configurado.
+
+### Evidencia 1. Respaldo y configuración del puerto SSH
+
+<img width="1282" height="615" alt="image" src="https://github.com/user-attachments/assets/eaa6d6d2-b0b4-4a90-946b-5477be039591" />
+
+### Evidencia 2. Servicio SSH activo
 
 
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
