@@ -67,18 +67,26 @@ sudo firewall-cmd --list-all
 
 SELinux y firewalld deben permanecer habilitados y configurados para permitir únicamente los servicios y puertos necesarios.
 
-**Evidencias pendientes:** capturas reales de SELinux y las reglas del firewall.
+### Verificación de las reglas del firewall
+
+Se revisó la configuración del firewall del servidor CentOS mediante el comando `firewall-cmd --list-all`.
+
+La configuración mostrada incluye los servicios DNS y HTTP, además del puerto personalizado `2210/tcp`, utilizado para las conexiones SSH.
+
+La evidencia de esta configuración se incorpora en la sección correspondiente al servicio SSH.
 
 ## 04. Pruebas de Aceptación y Troubleshooting
 
-Se deben verificar los siguientes aspectos:
+### Verificación del entorno del servidor
 
-- El servidor tiene un nombre de equipo personalizado.
-- La máquina virtual dispone de una dirección IP.
-- Existe conectividad con una dirección externa.
-- Se han realizado respaldos de los archivos de configuración.
-- SELinux y firewalld están activos.
+Se identificó el servidor CentOS Stream con el nombre de equipo `srv-espinoza`, utilizado para la implementación de los servicios de red.
 
-Si existe un problema de conectividad, se revisará la configuración de red de la máquina virtual, la dirección IP y la puerta de enlace.
+Se ejecutó el comando `ping -c 10 8.8.8.8` para comprobar la conectividad externa. La prueba registró 10 paquetes transmitidos, 10 recibidos y 0 % de pérdida, confirmando la comunicación con la dirección de destino.
 
-**Estado:** pendiente de completar y validar con las evidencias del servidor.
+### Solución de problemas
+
+Durante la creación del directorio `/root/backups_interciclo`, se presentó el mensaje «Permiso denegado», debido a que el usuario no contaba con privilegios suficientes.
+
+Para solucionar el inconveniente, se accedió como administrador y se ejecutaron los comandos `mkdir -p /root/backups_interciclo` y `chmod 700 /root/backups_interciclo`.
+
+Finalmente, se consiguió crear el directorio destinado a almacenar las copias de seguridad de los archivos de configuración.
