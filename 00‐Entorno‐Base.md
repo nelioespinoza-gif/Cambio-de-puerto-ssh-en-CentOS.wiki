@@ -44,6 +44,16 @@ ping -c 10 8.8.8.8
 
 ### Respaldos de configuración
 
+Para organizar las copias de seguridad de los archivos de configuración, se creó el directorio `/root/backups_interciclo`.
+
+Durante el procedimiento se presentó un error de permisos al intentar crear el directorio con un usuario sin privilegios administrativos. El inconveniente se solucionó accediendo como administrador y ejecutando:
+
+```bash
+mkdir -p /root/backups_interciclo
+chmod 700 /root/backups_interciclo
+```
+
+De esta manera, se estableció un directorio protegido para almacenar los respaldos de configuración de los servicios.
 
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
 
