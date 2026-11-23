@@ -123,7 +123,7 @@ Desde el equipo cliente:
 
 ```bash
 ssh -p 2210 espix@espinoza.local
-
+```
 
 Se comprobó exitosamente la conexión SSH desde Windows al servidor CentOS Stream mediante el dominio `espinoza.local`, utilizando el usuario `espix` y el puerto personalizado `2210`.
 
