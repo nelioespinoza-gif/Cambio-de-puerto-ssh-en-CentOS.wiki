@@ -4,13 +4,16 @@
 
 El objetivo de esta sección es documentar la implementación de un servidor DNS en CentOS Stream utilizando BIND.
 
-**Datos conocidos del servidor:**
-- Nombre del equipo: `espinoza-y-santander`
-- Dirección IP observada: `192.168.3.25`
+**Datos del servidor:**
+
+- Nombre del equipo: `srv-espinoza`
+- Dirección IP del servidor DNS consultado: `192.168.3.28`
+- Dominio consultado: `www.espinoza.local`
+- Zona DNS asociada: `espinoza.local`
 - Servicio: DNS (BIND)
 - Puerto: 53 TCP/UDP
 
-**Pendiente:** confirmar el nombre de dominio y la zona DNS configurados en el servidor.
+El servicio DNS permite resolver nombres de dominio a direcciones IP. En la prueba realizada desde Windows, el nombre `www.espinoza.local` se resolvió a la dirección `192.168.3.28`.
 
 ## 02. Despliegue y Configuración
 
@@ -39,7 +42,13 @@ Los archivos que deben documentarse incluyen:
 
 La zona debe contener los registros NS y A necesarios para identificar el servidor y los servicios web y SSH.
 
-**Evidencias pendientes:** capturas de los archivos de configuración y sus respaldos.
+### Archivos de configuración del servidor DNS
+
+El servidor DNS utiliza BIND para gestionar la resolución de nombres del dominio `espinoza.local`.
+
+La configuración se realiza mediante el archivo `/etc/named.conf` y el archivo de zona correspondiente, donde se definen los registros DNS necesarios para identificar los equipos y servicios de la red.
+
+El registro del nombre `www.espinoza.local` se ha comprobado mediante una consulta DNS desde Windows, obteniendo como respuesta la dirección IP `192.168.3.28`.
 
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
 
@@ -61,8 +70,13 @@ Si DNS aún no está permitido, el administrador puede habilitarlo mediante:
 sudo firewall-cmd --permanent --add-service=dns
 sudo firewall-cmd --reload
 ```
+### Configuración de seguridad del servicio DNS
 
-**Evidencias pendientes:** capturas de SELinux y de las reglas del firewall.
+Se verificaron las reglas del firewall mediante el comando `firewall-cmd --list-all`.
+
+En la configuración mostrada se observa que el servicio `dns` está permitido en la zona activa `public`, junto con el servicio `http` y el puerto `2210/tcp` utilizado para SSH.
+
+Esta configuración permite las consultas DNS a través del firewall. La captura de las reglas se documentará también en la sección de seguridad del servicio SSH.
 
 ## 04. Pruebas de Aceptación y Troubleshooting
 
@@ -74,26 +88,22 @@ sudo systemctl status named
 
 ### Comprobación de registros DNS
 
-Desde un cliente configurado para consultar el servidor DNS:
+Se realizó una prueba de resolución de nombres desde un equipo cliente con Windows mediante el siguiente comando:
 
 ```bash
-nslookup NOMBRE_DEL_DOMINIO 192.168.3.25
+nslookup www.espinoza.local
 ```
 
-También se puede utilizar:
+La consulta devolvió los siguientes datos:
 
-```bash
-dig @192.168.3.25 NOMBRE_DEL_DOMINIO
-```
+- Dominio consultado: `www.espinoza.local`
+- Dirección del servidor DNS consultado: `192.168.3.28`
+- Dirección IP obtenida: `192.168.3.28`
 
-Se debe sustituir `NOMBRE_DEL_DOMINIO` por el dominio realmente configurado.
+El resultado demuestra que el nombre `www.espinoza.local` se resolvió correctamente a la dirección IP indicada.
 
-### Resultados esperados
+### Evidencia 1. Resolución DNS desde Windows
 
-- El servicio BIND está activo.
-- El dominio se resuelve a la dirección IP correspondiente.
-- Los registros NS y A responden correctamente.
-- El firewall permite las consultas DNS.
-- SELinux permanece habilitado.
+La siguiente captura muestra la ejecución del comando `nslookup` y la respuesta obtenida desde el equipo cliente.
 
-**Estado:** pendiente de incorporar las configuraciones y pruebas reales del servidor.
+<img width="1186" height="605" alt="b04f0904-6b33-4417-b2b7-3941515e0cab" src="https://github.com/user-attachments/assets/dde36529-5d89-49e1-9550-cda0aa0f0d88" />
