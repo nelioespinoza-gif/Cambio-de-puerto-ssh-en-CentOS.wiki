@@ -7,10 +7,11 @@ El objetivo es implementar un servidor web HTTPD en CentOS Stream, utilizando Ap
 **Información del servidor:**
 
 - Sistema operativo: CentOS Stream
-- Nombre del equipo: `espinoza-y-santander`
-- Dirección IP observada: `192.168.3.25`
+- Nombre del equipo: `srv-espinoza`
+- Dirección IP del servidor: `192.168.3.28`
+- Dominio DNS: `www.espinoza.local`
 - Servicio: Apache HTTP Server (HTTPD)
-- Puerto HTTP: 80/TCP
+- Puerto HTTP: `80/TCP`
 - Directorio web: `/var/www/html/`
 
 La página web debe identificar a los integrantes:
@@ -53,7 +54,6 @@ Debe contener una presentación personalizada de los integrantes y del proyecto.
 **Evidencias pendientes:**
 
 - Captura del archivo `index.html`.
-- Captura de la página web funcionando en el navegador.
 - Captura de la configuración y el respaldo de Apache.
 
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
@@ -78,8 +78,6 @@ sudo firewall-cmd --list-all
 ```
 
 Para que Apache pueda servir correctamente los archivos web, estos deben tener permisos y contextos SELinux adecuados.
-
-**Evidencias pendientes:** capturas de SELinux y del firewall.
 
 ## 04. Pruebas de Aceptación y Troubleshooting
 
