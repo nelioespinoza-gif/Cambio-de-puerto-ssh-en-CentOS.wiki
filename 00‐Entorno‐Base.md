@@ -25,6 +25,16 @@ hostnamectl
 ip addr
 cat /etc/os-release
 ```
+### Evidencia de identificación y conectividad del servidor
+
+Se configuró el nombre del servidor como `srv-espinoza` y se realizó una prueba de conectividad hacia `8.8.8.8` mediante el envío de 10 paquetes.
+
+La prueba finalizó correctamente, con 10 paquetes transmitidos, 10 recibidos y 0 % de pérdida.
+
+La captura también muestra la creación del directorio `/root/backups_interciclo` para almacenar los respaldos de configuración.
+
+
+<img width="1273" height="607" alt="image" src="https://github.com/user-attachments/assets/495d730a-c99e-4597-a196-6d9bf6213fb3" />
 
 ### Comprobación de conectividad
 
@@ -34,15 +44,6 @@ ping -c 10 8.8.8.8
 
 ### Respaldos de configuración
 
-Antes de modificar los archivos de configuración de cada servicio, se deben crear copias de seguridad.
-
-Ejemplo:
-
-```bash
-sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
-```
-
-**Evidencias pendientes:** incorporar capturas reales de la identificación del servidor, conectividad y respaldos.
 
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
 
