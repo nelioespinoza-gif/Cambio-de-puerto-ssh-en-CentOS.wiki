@@ -124,11 +124,11 @@ Desde el equipo cliente:
 ```bash
 ssh -p 2210 espix@espinoza.local
 
+
 Se comprobó exitosamente la conexión SSH desde Windows al servidor CentOS Stream mediante el dominio `espinoza.local`, utilizando el usuario `espix` y el puerto personalizado `2210`.
 
 La captura evidencia el inicio de sesión remoto y su cierre mediante el comando `exit`.
 
-La conexión mediante el dominio todavía debe verificarse desde el equipo cliente.
 
 ### Transferencia de archivos mediante SCP
 
@@ -136,11 +136,13 @@ La conexión mediante el dominio todavía debe verificarse desde el equipo clien
 
 ```bash
 scp -P 2210 archivo_subido.txt espix@espinoza.local:/tmp/
+```
 
 **Descarga de un archivo desde el servidor al cliente:**
 
 ```bash
 scp -P 2210 espix@espinoza.local:/tmp/archivo_subido.txt .\archivo_descargado.txt
+```
 
 ### Evidencia de conexión remota mediante SSH
 
