@@ -50,6 +50,46 @@ La configuración se realiza mediante el archivo `/etc/named.conf` y el archivo 
 
 El registro del nombre `www.espinoza.local` se ha comprobado mediante una consulta DNS desde Windows, obteniendo como respuesta la dirección IP `192.168.3.28`.
 
+### Evidencia de respaldo de la configuración DNS
+
+Se realizó una copia de seguridad del archivo de configuración de BIND mediante el siguiente comando:
+
+```bash
+cp -p /etc/named.conf /root/backups_interciclo/named.conf.$(date +%F_%H%M).bak
+```
+
+Posteriormente, se verificaron los archivos de respaldo almacenados:
+
+```bash
+ls -lh /root/backups_interciclo/
+```
+
+Se comprobó la existencia de dos respaldos de `named.conf` y un respaldo de `sshd_config`, identificados mediante fecha y hora.
+
+<img width="1275" height="697" alt="image" src="https://github.com/user-attachments/assets/efbea265-a53b-4e4e-9440-575715fc70f7" />
+
+### Evidencia de configuración y validación de las zonas DNS
+
+Se verificó la configuración del archivo `/etc/named.conf`, donde se encuentra definida la zona principal `espinoza.local` con el archivo `espinoza.local.zone`.
+
+Adicionalmente, se configuró la zona `espinoza.lab` mediante el archivo `db.espinoza.lab`.
+
+Se comprobó la sintaxis de la configuración mediante:
+
+```bash
+named-checkconf
+```
+
+Durante el reinicio del servicio se produjo un error de escritura en el comando. Se corrigió ejecutando:
+
+```bash
+systemctl restart named
+```
+
+El comando corregido finalizó sin mostrar errores.
+
+<img width="1286" height="705" alt="image" src="https://github.com/user-attachments/assets/d28d918d-1354-461f-9c1c-baf68025f48c" />
+
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
 
 Para consultar el estado de SELinux:
