@@ -6,7 +6,8 @@ El objetivo de esta sección es documentar la implementación de un servidor DNS
 
 **Datos del servidor:**
 
-- Nombre del equipo: `srv-espinoza`
+- Nombre inicial del servidor: `srv-espinoza`.
+- Nombre actualizado del servidor: `srv-espinoza-y-santander`.
 - Dirección IP del servidor DNS consultado: `192.168.3.28`
 - Dominio consultado: `www.espinoza.local`
 - Zona DNS asociada: `espinoza.local`
