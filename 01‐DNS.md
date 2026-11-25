@@ -76,8 +76,8 @@ Se verificaron las reglas del firewall mediante el comando `firewall-cmd --list-
 
 En la configuración mostrada se observa que el servicio `dns` está permitido en la zona activa `public`, junto con el servicio `http` y el puerto `2210/tcp` utilizado para SSH.
 
-Esta configuración permite las consultas DNS a través del firewall. La captura de las reglas se documentará también en la sección de seguridad del servicio SSH.
-
+Esta configuración permite las consultas DNS a través del firewall. 
+La evidencia de las reglas del firewall se encuentra documentada en la sección de seguridad de la página 03-SSH, donde se comprueba que el servicio DNS está permitido en la zona activa public.
 ## 04. Pruebas de Aceptación y Troubleshooting
 
 ### Verificación del servicio
