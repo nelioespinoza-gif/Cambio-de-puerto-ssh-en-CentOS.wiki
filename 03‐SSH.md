@@ -143,7 +143,11 @@ También se realizaron transferencias de archivos mediante SCP en ambas direccio
 
 Ambas transferencias finalizaron al `100 %`. Finalmente, se comprobó el contenido del archivo descargado mediante el comando `type archivo_descargado.txt`, obteniendo el texto `Prueba subida SCP - Nelio y Frank`.
 
-### Evidencia 1. Conexión SSH mediante MobaXterm
+### Evidencia 1. Conexión SSH y transferencia SCP desde Windows
+
+La captura demuestra el acceso remoto al servidor mediante el dominio `espinoza.local` y el puerto personalizado 2210.
+
+También se evidencia la transferencia de archivos mediante SCP en ambas direcciones, completadas al 100 %, y la comprobación del contenido del archivo descargado.
 
 <img width="1141" height="528" alt="image" src="https://github.com/user-attachments/assets/731bd7cc-25ee-4b22-8cdc-6d237de52b8e" />
 
