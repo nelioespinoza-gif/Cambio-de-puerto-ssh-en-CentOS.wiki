@@ -66,6 +66,8 @@ hostnamectl set-hostname srv-espinoza-y-santander
 
 Se verificó la dirección IPv4 `192.168.3.28/24` en la interfaz `enp0s3` y se realizó una prueba de conectividad con 10 paquetes ICMP, obteniendo un 0 % de pérdida.
 
+<img width="1283" height="703" alt="image" src="https://github.com/user-attachments/assets/a8311d1a-b672-40ad-94cc-58ad52feee93" />
+
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
 
 Para verificar el estado de los mecanismos de seguridad se utilizan los siguientes comandos:
