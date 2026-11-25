@@ -6,9 +6,15 @@ El objetivo es configurar el acceso remoto seguro al servidor CentOS Stream medi
 
 **Información del servidor:**
 
-- Sistema operativo: CentOS Stream
-- Servicio: OpenSSH Server
-- Cliente de conexión: MobaXterm
+- Sistema operativo: CentOS Stream.
+- Nombre inicial del servidor: `srv-espinoza`.
+- Nombre actualizado del servidor: `srv-espinoza-y-santander`.
+- Dirección IP: `192.168.3.28/24`.
+- Dominio: `espinoza.local`.
+- Servicio: OpenSSH.
+- Puerto personalizado: `2210/TCP`.
+- Usuario de conexión: `espix`.
+- Clientes de conexión: MobaXterm y CMD de Windows.
 
 **Requisitos:**
 
