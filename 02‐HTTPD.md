@@ -45,16 +45,44 @@ sudo systemctl enable --now httpd
 
 ### Creación de la página web
 
-El archivo principal de la página web es:
+### Evidencia de respaldo y personalización de la página web
 
-`/var/www/html/index.html`
+Se realizó una copia de seguridad del archivo HTML predeterminado de Apache mediante:
 
-Debe contener una presentación personalizada de los integrantes y del proyecto.
+```bash
+sudo cp /usr/share/httpd/noindex/index.html /usr/share/httpd/noindex/index.html.backup
+```
 
-**Evidencias pendientes:**
+Posteriormente, se abrió el archivo para su edición:
 
-- Captura del archivo `index.html`.
-- Captura de la configuración y el respaldo de Apache.
+```bash
+sudo nano /usr/share/httpd/noindex/index.html
+```
+
+La personalización se comprobó desde el navegador, donde aparecen los nombres de ambos integrantes.
+
+El archivo utilizado fue `/usr/share/httpd/noindex/index.html`.
+
+### Evidencia de instalación y funcionamiento de Apache
+
+Se verificó la instalación y la versión del servidor web Apache mediante los comandos:
+
+<img width="1276" height="710" alt="image" src="https://github.com/user-attachments/assets/b1ad46f2-5a89-4b6d-8fd8-860e98c136e2" />
+
+```bash
+sudo dnf install httpd
+httpd -v
+```
+
+Se comprobó el estado del servicio mediante:
+
+```bash
+sudo systemctl status httpd
+```
+
+Los resultados muestran la versión Apache 2.4.63 para CentOS Stream y el servicio en estado `active (running)`. En el momento de la captura, el inicio automático del servicio figuraba como deshabilitado (`disabled`).
+
+<img width="1276" height="710" alt="image" src="https://github.com/user-attachments/assets/9da3d2b8-66c4-42d0-a8c2-dd640d9ed04e" />
 
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
 
@@ -118,3 +146,11 @@ La página presenta los nombres de los integrantes **Nelio Espinoza y Frank Sant
 
 La siguiente captura muestra la página web del servidor CentOS con la identificación de ambos integrantes.
 <img width="1368" height="647" alt="Imagen de ChatGPT 22 nov 2026, 14_31_51" src="https://github.com/user-attachments/assets/92e52ea4-dfc5-4d50-b71b-f52b8e961a82" />
+
+### Evidencia 2. Acceso al servidor web mediante el dominio DNS
+
+Se verificó el acceso al servidor web Apache desde Google Chrome mediante la dirección `http://espinoza.local`.
+
+La página personalizada muestra los nombres de ambos integrantes, comprobando el funcionamiento conjunto de DNS y HTTPD.
+
+<img width="1532" height="817" alt="image" src="https://github.com/user-attachments/assets/15b0c511-74c7-48aa-bed5-dc5485dafd55" />
