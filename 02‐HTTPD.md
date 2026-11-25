@@ -7,7 +7,8 @@ El objetivo es implementar un servidor web HTTPD en CentOS Stream, utilizando Ap
 **Información del servidor:**
 
 - Sistema operativo: CentOS Stream
-- Nombre del equipo: `srv-espinoza`
+- Nombre inicial del equipo: `srv-espinoza`.
+- Nombre actualizado del equipo: `srv-espinoza-y-santander`.
 - Dirección IP del servidor: `192.168.3.28`
 - Dominio DNS: `www.espinoza.local`
 - Servicio: Apache HTTP Server (HTTPD)
@@ -82,7 +83,7 @@ sudo systemctl status httpd
 
 Los resultados muestran la versión Apache 2.4.63 para CentOS Stream y el servicio en estado `active (running)`. En el momento de la captura, el inicio automático del servicio figuraba como deshabilitado (`disabled`).
 
-<img width="1276" height="710" alt="image" src="https://github.com/user-attachments/assets/9da3d2b8-66c4-42d0-a8c2-dd640d9ed04e" />
+<img width="1280" height="684" alt="image" src="https://github.com/user-attachments/assets/92e13298-0f54-4c45-b121-5dd883e5012c" />
 
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
 
