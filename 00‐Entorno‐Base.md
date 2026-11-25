@@ -56,6 +56,16 @@ chmod 700 /root/backups_interciclo
 
 De esta manera, se estableció un directorio protegido para almacenar los respaldos de configuración de los servicios.
 
+### Evidencia de actualización del hostname y conectividad
+
+Se actualizó el nombre del servidor mediante el comando:
+
+```bash
+hostnamectl set-hostname srv-espinoza-y-santander
+```
+
+Se verificó la dirección IPv4 `192.168.3.28/24` en la interfaz `enp0s3` y se realizó una prueba de conectividad con 10 paquetes ICMP, obteniendo un 0 % de pérdida.
+
 ## 03. Aseguramiento: Seguridad SELinux/Firewall
 
 Para verificar el estado de los mecanismos de seguridad se utilizan los siguientes comandos:
