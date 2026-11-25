@@ -10,8 +10,9 @@ El proyecto consiste en implementar una infraestructura de servicios de red util
 
 **Información del servidor:**
 - Sistema operativo: CentOS Stream
-- Nombre del equipo: `srv-espinoza`
-- Dirección IP del servidor: `192.168.3.28`
+- Nombre inicial del servidor: `srv-espinoza`.
+- Nombre actualizado del servidor: `srv-espinoza-y-santander`.
+- Dirección IP del servidor: `192.168.3.28/24`.
 - Servicios del proyecto: DNS (BIND), HTTPD (Apache) y SSH/SCP.
 
 ## 02. Despliegue y Configuración
