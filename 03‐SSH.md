@@ -25,44 +25,35 @@ El objetivo es configurar el acceso remoto seguro al servidor CentOS Stream medi
 sudo systemctl status sshd
 ```
 
-### Respaldo del archivo de configuración
+### ### Respaldo del archivo de configuración
 
-Antes de modificar SSH, realizar una copia de seguridad:
+Comando de respaldo previo a la modificación del servicio SSH:
 
 ```bash
 sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config.$(date +%F_%H%M).bak
+```
 
 ### Configuración del puerto personalizado
 
-El archivo principal de configuración es:
+El archivo principal de configuración es `/etc/ssh/sshd_config`.
 
-`/etc/ssh/sshd_config`
-
-Se configuró el servicio OpenSSH para utilizar el puerto personalizado `2210/TCP`, modificando el archivo `/etc/ssh/sshd_config`.
-
-La configuración aplicada es:
+Se configuró el servicio OpenSSH para utilizar el puerto personalizado 2210/TCP.
 
 ```bash
 Port 2210
 ```
 
-Después de modificar el archivo, se verificó la sintaxis mediante:
+Después de modificar el archivo, se verificó la sintaxis de la configuración:
 
 ```bash
 sudo sshd -t
 ```
 
-Posteriormente, se reinició el servicio SSH para aplicar la configuración:
+Posteriormente, se reinició el servicio SSH para aplicar los cambios:
 
 ```bash
 sudo systemctl restart sshd
 ```
-
-```bash
-sudo sshd -t
-```
-
-**Evidencias pendientes:**
 
 ### Evidencias de configuración de SSH
 
